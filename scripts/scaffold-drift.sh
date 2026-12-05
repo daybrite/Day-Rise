@@ -27,7 +27,7 @@ set -euo pipefail
 #               would report that job forever.
 #   scripts/    this script: `day new` does not produce it.
 #   Cargo.lock  `day new` emits no lock at all, and this repository does not commit one either
-#               (it tracks day's main, so the preflight resolves the lock itself — see ci.yml).
+#               (CI resolves published dependencies afresh — see ci.yml).
 #               A local `day patch --local` build still WRITES one, pointing at the developer's
 #               own day checkout, so it turns up here untracked and must not read as drift. The
 #               repo root's exactly — the scaffold is a single cargo workspace, so a lock
@@ -35,7 +35,7 @@ set -euo pipefail
 #   .gitignore  a file this repository is DELIBERATELY not a faithful copy in. The scaffold
 #               tells an ordinary app to commit its lock, which is Cargo's guidance for an end
 #               product. Day-Rise wants the opposite: it exists to prove the current framework
-#               still builds `day new` output, so it ignores Cargo.lock and resolves day's main
+#               still builds `day new` output, so it ignores Cargo.lock and resolves published crates
 #               afresh on every run — evergreen by construction. That difference is the point of
 #               the repo, not drift, so comparing the file would fail forever.
 #   build/      output, never source. `day new` ends by running `day prepare`, which renders
