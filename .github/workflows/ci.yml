@@ -66,6 +66,8 @@ jobs:
       # `auto` picks up dayscript/demo.yaml — the portable smoke test whose screenshots
       # become the project site's gallery.
       scripts: auto
+      # Each script runs once per theme, so the gallery has light and dark captures.
+      themes: light dark
       preflight-checks: fmt, clippy, test
       day-deps: ${{ inputs.day-main && 'main' || 'published' }}
       # website/site.toml turns this into a full daysite project site, with the web-dom build
